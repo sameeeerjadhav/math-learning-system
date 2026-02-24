@@ -34,7 +34,7 @@
 
         <div class="options-container">
             <label class="option-label {% if selected_answer == 1 %}selected{% endif %}">
-                <input type="radio" name="selected_option" value="1" {% if selected_answer==1 %}checked{% endif %}
+                <input type="radio" name="selected_option" value="1" {% if selected_answer == 1 %}checked{% endif %}
                     required>
                 <span class="option-marker">A</span>
                 <span class="option-text">{{ question.option1 }}</span>
@@ -42,7 +42,7 @@
             </label>
 
             <label class="option-label {% if selected_answer == 2 %}selected{% endif %}">
-                <input type="radio" name="selected_option" value="2" {% if selected_answer==2 %}checked{% endif %}
+                <input type="radio" name="selected_option" value="2" {% if selected_answer == 2 %}checked{% endif %}
                     required>
                 <span class="option-marker">B</span>
                 <span class="option-text">{{ question.option2 }}</span>
@@ -50,7 +50,7 @@
             </label>
 
             <label class="option-label {% if selected_answer == 3 %}selected{% endif %}">
-                <input type="radio" name="selected_option" value="3" {% if selected_answer==3 %}checked{% endif %}
+                <input type="radio" name="selected_option" value="3" {% if selected_answer == 3 %}checked{% endif %}
                     required>
                 <span class="option-marker">C</span>
                 <span class="option-text">{{ question.option3 }}</span>
@@ -58,7 +58,7 @@
             </label>
 
             <label class="option-label {% if selected_answer == 4 %}selected{% endif %}">
-                <input type="radio" name="selected_option" value="4" {% if selected_answer==4 %}checked{% endif %}
+                <input type="radio" name="selected_option" value="4" {% if selected_answer == 4 %}checked{% endif %}
                     required>
                 <span class="option-marker">D</span>
                 <span class="option-text">{{ question.option4 }}</span>
