@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}Chapter Selection - Class {{ selected_class }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>Select a Chapter</h1>
+        <p class="subtitle">Class {{ selected_class }} - Choose a subject and chapter to begin</p>
+    </div>
+
+    <div class="chapter-container">
+        {% for subject, chapters in chapter_structure.items %}
+        <div class="subject-section">
+            <h2 class="subject-title">{{ subject }}</h2>
+            <div class="chapter-grid">
+                {% for chapter in chapters %}
+                <a href="{% url 'quiz:concept' chapter=chapter %}" class="chapter-card">
+                    <div class="chapter-name">{{ chapter }}</div>
+                    <div class="chapter-arrow">→</div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="navigation-buttons">
+        <a href="{% url 'quiz:class_selection' %}" class="btn btn-secondary">Change Class</a>
+    </div>
+</div>
+
+<style>
+    <style>.chapter-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-md);
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: var(--spacing-xxl);
+        position: relative;
+    }
+
+    .header::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--primary-gradient);
+        margin: var(--spacing-md) auto 0;
+        border-radius: var(--border-radius-full);
+    }
+
+    .header h1 {
+        font-size: var(--font-size-xxl);
+        color: var(--text-color);
+        margin-bottom: var(--spacing-xs);
+        letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+        font-size: var(--font-size-lg);
+        color: var(--text-light);
+    }
+
+    .subject-section {
+        margin-bottom: var(--spacing-xxl);
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xl);
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .subject-title {
+        color: var(--text-color);
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-lg);
+        padding-bottom: var(--spacing-sm);
+        border-bottom: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .subject-title::before {
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        opacity: 0.8;
+    }
+
+    .chapter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .chapter-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--spacing-lg);
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-lg);
+        text-decoration: none;
+        color: var(--text-color);
+        transition: var(--transition-bounce);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .chapter-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background: var(--primary-gradient);
+        opacity: 0;
+        transition: var(--transition-base);
+    }
+
+    .chapter-card:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-light);
+        color: var(--primary-dark);
+    }
+
+    .chapter-card:hover::before {
+        opacity: 1;
+    }
+
+    .chapter-name {
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-semibold);
+        z-index: 1;
+    }
+
+    .chapter-arrow {
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--primary-color);
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: var(--transition-bounce);
+        z-index: 1;
+    }
+
+    .chapter-card:hover .chapter-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .navigation-buttons {
+        text-align: center;
+        margin-top: var(--spacing-xl);
+    }
+
+    .btn-secondary {
+        background: var(--white);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background: var(--bg-hover);
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 768px) {
+        .chapter-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .subject-section {
+            padding: var(--spacing-md);
+        }
+    }
+</style>
+{% endblock %}

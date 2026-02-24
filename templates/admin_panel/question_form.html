@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-panel">
+    <div class="page-header">
+        <h1>{{ title }}</h1>
+        <p class="subtitle">Fill in all fields to {{ title|lower }}</p>
+    </div>
+
+    <div class="form-container">
+        <form method="post" class="question-form" novalidate>
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.class_level.id_for_label }}">
+                        {{ form.class_level.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.class_level }}
+                    {% if form.class_level.errors %}
+                        <div class="field-error">
+                            {{ form.class_level.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.correct_option.id_for_label }}">
+                        {{ form.correct_option.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.correct_option }}
+                    {% if form.correct_option.errors %}
+                        <div class="field-error">
+                            {{ form.correct_option.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.chapter.id_for_label }}">
+                    {{ form.chapter.label }}
+                    <span class="required">*</span>
+                </label>
+                {{ form.chapter }}
+                {% if form.chapter.errors %}
+                    <div class="field-error">
+                        {{ form.chapter.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.concept.id_for_label }}">
+                    {{ form.concept.label }}
+                    <span class="required">*</span>
+                </label>
+                {{ form.concept }}
+                {% if form.concept.errors %}
+                    <div class="field-error">
+                        {{ form.concept.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.question_text.id_for_label }}">
+                    {{ form.question_text.label }}
+                    <span class="required">*</span>
+                </label>
+                {{ form.question_text }}
+                {% if form.question_text.errors %}
+                    <div class="field-error">
+                        {{ form.question_text.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="options-section">
+                <h3>Answer Options</h3>
+                
+                <div class="form-group">
+                    <label for="{{ form.option1.id_for_label }}">
+                        {{ form.option1.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.option1 }}
+                    {% if form.option1.errors %}
+                        <div class="field-error">
+                            {{ form.option1.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.option2.id_for_label }}">
+                        {{ form.option2.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.option2 }}
+                    {% if form.option2.errors %}
+                        <div class="field-error">
+                            {{ form.option2.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.option3.id_for_label }}">
+                        {{ form.option3.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.option3 }}
+                    {% if form.option3.errors %}
+                        <div class="field-error">
+                            {{ form.option3.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.option4.id_for_label }}">
+                        {{ form.option4.label }}
+                        <span class="required">*</span>
+                    </label>
+                    {{ form.option4 }}
+                    {% if form.option4.errors %}
+                        <div class="field-error">
+                            {{ form.option4.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    {{ submit_text }}
+                </button>
+                <a href="/admin-panel/questions/" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .admin-panel {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #7f8c8d;
+        font-size: 1rem;
+    }
+
+    .form-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-form .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .required {
+        color: #e74c3c;
+    }
+
+    .options-section {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid #ecf0f1;
+    }
+
+    .options-section h3 {
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+    }
+
+    .field-error {
+        color: #e74c3c;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    .error-message {
+        background-color: #fee;
+        color: #c33;
+        border: 1px solid #fcc;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid #ecf0f1;
+    }
+
+    @media (max-width: 768px) {
+        .question-form .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .form-container {
+            padding: 1rem;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}

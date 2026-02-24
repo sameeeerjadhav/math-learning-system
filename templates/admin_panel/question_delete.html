@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Question - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-panel">
+    <div class="page-header">
+        <h1>Delete Question</h1>
+        <p class="subtitle">Are you sure you want to delete this question?</p>
+    </div>
+
+    <div class="delete-container">
+        <div class="warning-box">
+            <div class="warning-icon">⚠️</div>
+            <p class="warning-text">
+                This action cannot be undone. The question will be permanently removed from the database.
+            </p>
+        </div>
+
+        <div class="question-preview">
+            <div class="question-header">
+                <span class="question-id">ID: {{ question.id }}</span>
+                <span class="question-class">Class {{ question.class_level }}</span>
+                <span class="question-chapter">{{ question.chapter }}</span>
+            </div>
+            
+            <div class="question-content">
+                <p class="question-text">{{ question.question_text }}</p>
+                <div class="question-concept">
+                    <strong>Concept:</strong> {{ question.concept }}
+                </div>
+            </div>
+
+            <div class="question-options">
+                <div class="option {% if question.correct_option == 1 %}correct{% endif %}">
+                    <span class="option-label">1.</span> {{ question.option1 }}
+                </div>
+                <div class="option {% if question.correct_option == 2 %}correct{% endif %}">
+                    <span class="option-label">2.</span> {{ question.option2 }}
+                </div>
+                <div class="option {% if question.correct_option == 3 %}correct{% endif %}">
+                    <span class="option-label">3.</span> {{ question.option3 }}
+                </div>
+                <div class="option {% if question.correct_option == 4 %}correct{% endif %}">
+                    <span class="option-label">4.</span> {{ question.option4 }}
+                </div>
+            </div>
+        </div>
+
+        <form method="post" class="delete-form">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete Question
+                </button>
+                <a href="/admin-panel/questions/" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .admin-panel {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        color: #e74c3c;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #7f8c8d;
+        font-size: 1rem;
+    }
+
+    .delete-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .warning-box {
+        background-color: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .warning-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+    }
+
+    .warning-text {
+        color: #856404;
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .question-preview {
+        border: 2px solid #e74c3c;
+        border-radius: 8px;
+        padding: 1.5rem;
+        background: #fafafa;
+        margin-bottom: 2rem;
+    }
+
+    .question-header {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .question-id {
+        background-color: #95a5a6;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .question-class {
+        background-color: #3498db;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .question-chapter {
+        background-color: #9b59b6;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .question-content {
+        margin-bottom: 1rem;
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+        color: #2c3e50;
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+    }
+
+    .question-concept {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .question-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: white;
+        border-radius: 4px;
+    }
+
+    .option {
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .option.correct {
+        background-color: #d4edda;
+        border-color: #28a745;
+    }
+
+    .option-label {
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    .option.correct .option-label {
+        color: #28a745;
+    }
+
+    .delete-form {
+        margin-top: 2rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        padding-top: 2rem;
+        border-top: 2px solid #ecf0f1;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.3s;
+        flex: 1;
+        text-align: center;
+    }
+
+    .btn-danger {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #c0392b;
+    }
+
+    .btn-secondary {
+        background-color: #95a5a6;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #7f8c8d;
+    }
+
+    @media (max-width: 768px) {
+        .admin-panel {
+            padding: 1rem;
+        }
+
+        .delete-container {
+            padding: 1rem;
+        }
+
+        .question-options {
+            grid-template-columns: 1fr;
+        }
+
+        .question-header {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .warning-box {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}

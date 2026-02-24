@@ -1,0 +1,858 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Math Learning - Free Online Math Education{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i data-feather="award"></i>
+                <span>Free Education for All</span>
+            </div>
+            <h1 class="hero-title">Master Mathematics with <span>Interactive</span> Quizzes</h1>
+            <p class="hero-subtitle">
+                Join thousands of students learning math through engaging quizzes,
+                instant feedback, and personalized analytics. From Class 5 to Class 10.
+            </p>
+            <div class="hero-buttons">
+                <a href="/register/" class="btn btn-primary btn-hero">
+                    <i data-feather="user-plus"></i>
+                    Get Started Free
+                </a>
+                <a href="/login/" class="btn btn-outline btn-hero">
+                    <i data-feather="log-in"></i>
+                    Sign In
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">1000+</span>
+                    <span class="stat-label"><i data-feather="users"></i> Students</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">50+</span>
+                    <span class="stat-label"><i data-feather="book-open"></i> Chapters</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label"><i data-feather="award"></i> Free</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <div class="floating-card card-1">
+                <i data-feather="check-circle"></i>
+                <span>Quiz Completed!</span>
+            </div>
+            <div class="floating-card card-2">
+                <i data-feather="trending-up"></i>
+                <span>Score: 95%</span>
+            </div>
+            <div class="floating-card card-3">
+                <i data-feather="star"></i>
+                <span>Top Performer</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose Math Learning?</h2>
+            <p>Everything you need to excel in mathematics</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-feather="zap"></i>
+                </div>
+                <h3>Interactive Quizzes</h3>
+                <p>Practice with multiple-choice questions covering all major topics from Algebra to Trigonometry.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-feather="bar-chart-2"></i>
+                </div>
+                <h3>Performance Analytics</h3>
+                <p>Track your progress with detailed charts and statistics. See where you excel and where to improve.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-feather="clock"></i>
+                </div>
+                <h3>Timed Challenges</h3>
+                <p>Test your speed and accuracy with timed quizzes. Build confidence for exams.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-feather="award"></i>
+                </div>
+                <h3>Leaderboards</h3>
+                <p>Compete with peers and climb the rankings. Stay motivated with friendly competition.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-feather="book"></i>
+                </div>
+                <h3>Concept Reviews</h3>
+                <p>Access detailed explanations and formulas for every chapter before taking quizzes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-feather="smartphone"></i>
+                </div>
+                <h3>Mobile Friendly</h3>
+                <p>Learn anywhere, anytime. Our platform works perfectly on all devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="subjects-section">
+        <div class="section-header">
+            <h2>Subjects We Cover</h2>
+            <p>Comprehensive coverage for Classes 5-10</p>
+        </div>
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">📐</div>
+                <h3>Algebra</h3>
+                <p>Equations, expressions, polynomials, and more</p>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">📏</div>
+                <h3>Geometry</h3>
+                <p>Shapes, angles, theorems, and constructions</p>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">📊</div>
+                <h3>Trigonometry</h3>
+                <p>Ratios, identities, and applications</p>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">🎲</div>
+                <h3>Probability</h3>
+                <p>Events, outcomes, and statistical analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Get started in 3 simple steps</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i data-feather="user-plus"></i>
+                </div>
+                <h3>Create Account</h3>
+                <p>Sign up for free in seconds. Just provide your name, email, and select your class.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i data-feather="book-open"></i>
+                </div>
+                <h3>Choose Chapter</h3>
+                <p>Browse available chapters for your class and select topics you want to practice.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i data-feather="edit"></i>
+                </div>
+                <h3>Take Quiz</h3>
+                <p>Answer questions, get instant results, and track your improvement over time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <div class="cta-inner">
+                <h2>Ready to Start Learning?</h2>
+                <p>Join our community of students and start improving your math skills today!</p>
+                <div class="cta-buttons">
+                    <a href="/register/" class="btn btn-primary btn-large">
+                        <i data-feather="rocket"></i>
+                        Start Learning Now
+                    </a>
+                </div>
+                <p class="cta-note">No credit card required • 100% Free Forever</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .home-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* Premium Hero Section */
+    .hero-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        padding: 100px 8%;
+        background: transparent;
+        position: relative;
+        overflow: hidden;
+        min-height: 85vh;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -20%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0) 70%);
+        border-radius: 50%;
+        animation: premiumFloat 20s ease-in-out infinite alternate;
+        z-index: 0;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.1) 0%, rgba(236, 72, 153, 0) 70%);
+        border-radius: 50%;
+        animation: premiumFloat 25s ease-in-out infinite alternate-reverse;
+        z-index: 0;
+    }
+
+    @keyframes premiumFloat {
+        0% {
+            transform: translate(0, 0) scale(1);
+        }
+
+        100% {
+            transform: translate(50px, 50px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        animation: slideUpFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUpFade {
+        0% {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur);
+        border: 1px solid var(--glass-border);
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 24px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .hero-badge svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--primary-color);
+    }
+
+    .hero-title {
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        letter-spacing: -1.5px;
+        background: var(--dark-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-title span {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+
+    .hero-subtitle {
+        font-size: 20px;
+        line-height: 1.6;
+        color: var(--text-light);
+        margin-bottom: 40px;
+        max-width: 540px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 48px;
+    }
+
+    .btn-hero {
+        padding: 16px 36px;
+        font-size: 18px;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        font-family: var(--font-heading);
+        color: var(--text-color);
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--text-light);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .stat-label svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--primary-color);
+    }
+
+    .hero-illustration {
+        position: relative;
+        height: 500px;
+        z-index: 2;
+        perspective: 1000px;
+    }
+
+    .floating-card {
+        position: absolute;
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        border: 1px solid var(--glass-border);
+        color: var(--text-color);
+        padding: 20px 30px;
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-xl);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 600;
+        animation: premiumFloatCard 6s ease-in-out infinite;
+        transform-style: preserve-3d;
+    }
+
+    .floating-card svg {
+        width: 28px;
+        height: 28px;
+        padding: 6px;
+        background: var(--primary-light);
+        border-radius: 8px;
+        stroke: white;
+    }
+
+    .card-1 {
+        top: 15%;
+        left: 5%;
+        animation-delay: 0s;
+    }
+
+    .card-2 {
+        top: 45%;
+        right: 5%;
+        animation-delay: -2s;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+    }
+
+    .card-2 svg {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-3 {
+        bottom: 15%;
+        left: 20%;
+        animation-delay: -4s;
+    }
+
+    @keyframes premiumFloatCard {
+
+        0%,
+        100% {
+            transform: translateY(0) rotateX(5deg) rotateY(5deg);
+        }
+
+        50% {
+            transform: translateY(-20px) rotateX(-5deg) rotateY(-5deg);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
+        }
+    }
+
+    /* Premium Section Styles */
+    .features-section,
+    .subjects-section,
+    .how-it-works-section {
+        padding: 100px 8%;
+        position: relative;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 70px;
+    }
+
+    .section-header h2 {
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--text-color);
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+    }
+
+    .section-header p {
+        font-size: 20px;
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .feature-card {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur);
+        padding: 40px 32px;
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        transition: var(--transition-bounce);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--primary-gradient);
+        opacity: 0;
+        z-index: -1;
+        transition: var(--transition-base);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-2xl);
+        border-color: transparent;
+    }
+
+    .feature-card:hover::before {
+        opacity: 0.03;
+    }
+
+    .feature-icon {
+        width: 64px;
+        height: 64px;
+        background: var(--primary-gradient);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-bounce);
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: var(--shadow-glow);
+    }
+
+    .feature-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke: white;
+        stroke-width: 2;
+    }
+
+    .feature-card h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .feature-card p {
+        font-size: 16px;
+        color: var(--text-light);
+        line-height: 1.7;
+    }
+
+    /* Subjects Grid */
+    .subjects-section {
+        background: linear-gradient(180deg, transparent 0%, rgba(241, 245, 249, 0.5) 100%);
+    }
+
+    .subjects-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .subject-card {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: var(--border-radius-xl);
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-bounce);
+        border: 1px solid var(--border-color);
+    }
+
+    .subject-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-2xl);
+        border-bottom: 4px solid var(--primary-color);
+    }
+
+    .subject-icon {
+        font-size: 56px;
+        margin-bottom: 24px;
+        display: inline-block;
+        transition: var(--transition-bounce);
+    }
+
+    .subject-card:hover .subject-icon {
+        transform: scale(1.2);
+    }
+
+    .subject-card h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .subject-card p {
+        font-size: 15px;
+        color: var(--text-light);
+    }
+
+    /* How It Works */
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 60px;
+        position: relative;
+    }
+
+    .steps-grid::before {
+        content: '';
+        position: absolute;
+        top: 50px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        z-index: 0;
+        opacity: 0.3;
+    }
+
+    .step-card {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 800;
+        font-family: var(--font-heading);
+        box-shadow: 0 0 0 8px var(--white), var(--shadow-glow);
+        margin: 0 auto 24px;
+    }
+
+    .step-icon {
+        width: 90px;
+        height: 90px;
+        background: var(--glass-bg);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-sm);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px;
+        transition: var(--transition-bounce);
+    }
+
+    .step-card:hover .step-icon {
+        transform: scale(1.1);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-light);
+    }
+
+    .step-icon svg {
+        width: 40px;
+        height: 40px;
+        stroke: var(--primary-color);
+        stroke-width: 2;
+    }
+
+    .step-card h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .step-card p {
+        font-size: 16px;
+        color: var(--text-light);
+        line-height: 1.7;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 120px 8%;
+    }
+
+    .cta-content {
+        background: var(--dark-gradient);
+        border-radius: 40px;
+        padding: 80px 40px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-2xl);
+    }
+
+    .cta-content::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 400px;
+        height: 400px;
+        background: var(--primary-gradient);
+        filter: blur(100px);
+        opacity: 0.5;
+        z-index: 0;
+    }
+
+    .cta-content::after {
+        content: '';
+        position: absolute;
+        bottom: -50%;
+        left: -50%;
+        width: 400px;
+        height: 400px;
+        background: var(--secondary-gradient);
+        filter: blur(100px);
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    .cta-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .cta-content h2 {
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 24px;
+        letter-spacing: -1px;
+        color: white;
+    }
+
+    .cta-content p {
+        font-size: 20px;
+        opacity: 0.9;
+        margin-bottom: 48px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cta-buttons {
+        margin-bottom: 24px;
+    }
+
+    .btn-large {
+        padding: 20px 48px;
+        font-size: 20px;
+    }
+
+    .cta-note {
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .subjects-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-title {
+            font-size: 52px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .hero-section {
+            grid-template-columns: 1fr;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            justify-content: center;
+        }
+
+        .hero-stats {
+            justify-content: center;
+        }
+
+        .hero-illustration {
+            display: none;
+        }
+
+        .steps-grid {
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .steps-grid::before {
+            display: none;
+        }
+
+        .cta-content h2 {
+            font-size: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 40px;
+        }
+
+        .features-grid,
+        .subjects-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+        }
+
+        .cta-content {
+            padding: 60px 20px;
+            border-radius: 24px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        feather.replace();
+
+        // Add simple reveal animation on scroll
+        const cards = document.querySelectorAll('.feature-card, .subject-card, .step-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s`;
+            observer.observe(card);
+        });
+    });
+</script>
+{% endblock %}

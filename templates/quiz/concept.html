@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ chapter.name }} - Concept Page{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>{{ chapter.name }}</h1>
+        <p class="subtitle">Class {{ selected_class }} - {{ chapter.subject }}</p>
+    </div>
+
+    <div class="concept-container">
+        <!-- Description Section -->
+        <div class="concept-section">
+            <h2 class="section-title">
+                <span class="icon">📖</span>
+                Chapter Description
+            </h2>
+            <div class="section-content">
+                {% if chapter.description %}
+                <p class="definition-text">{{ chapter.description }}</p>
+                {% else %}
+                <p class="definition-text text-muted">No description available for this chapter yet. The admin can add a
+                    description from the admin panel.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quiz Information -->
+        <div class="concept-section">
+            <h2 class="section-title">
+                <span class="icon">📊</span>
+                Quiz Information
+            </h2>
+            <div class="section-content">
+                <ul class="info-list">
+                    <li class="info-item">
+                        <strong>Chapter:</strong> {{ chapter.name }}
+                    </li>
+                    <li class="info-item">
+                        <strong>Subject:</strong> {{ chapter.subject }}
+                    </li>
+                    <li class="info-item">
+                        <strong>Class Level:</strong> {{ chapter.class_level }}
+                    </li>
+                    <li class="info-item">
+                        <strong>Available Questions:</strong> {{ question_count }}
+                    </li>
+                    <li class="info-item">
+                        <strong>Time Limit:</strong> 2 hours
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Start Quiz Button -->
+        {% if question_count > 0 %}
+        <div class="quiz-action">
+            <a href="{% url 'quiz:quiz' chapter=chapter.name %}" class="btn btn-primary btn-large">
+                <span class="btn-icon">🚀</span>
+                Start Quiz
+            </a>
+            <p class="quiz-info">{{ question_count }} questions • 2 hours • {{ question_count }} marks</p>
+        </div>
+        {% else %}
+        <div class="quiz-action" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+            <p style="margin: 0; font-size: 18px;">⚠️ No questions available for this chapter yet.</p>
+            <p class="quiz-info">Please contact your admin to add questions for this chapter.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="navigation-buttons">
+        <a href="{% url 'quiz:chapter_list' %}" class="btn btn-secondary">← Back to Chapters</a>
+    </div>
+</div>
+
+<style>
+    .concept-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-md);
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: var(--spacing-xxl);
+        position: relative;
+    }
+
+    .header::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--primary-gradient);
+        margin: var(--spacing-md) auto 0;
+        border-radius: var(--border-radius-full);
+    }
+
+    .header h1 {
+        font-size: var(--font-size-xxl);
+        color: var(--text-color);
+        margin-bottom: var(--spacing-xs);
+        letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+        font-size: var(--font-size-lg);
+        color: var(--text-light);
+    }
+
+    .concept-section {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xxl);
+        margin-bottom: var(--spacing-xl);
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-base);
+    }
+
+    .concept-section:hover {
+        box-shadow: var(--shadow-lg);
+    }
+
+    .section-title {
+        color: var(--text-color);
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-lg);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: var(--spacing-md);
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .icon {
+        font-size: 28px;
+        background: var(--primary-light);
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .section-content {
+        color: var(--text-color);
+        line-height: var(--line-height-relaxed);
+    }
+
+    .definition-text {
+        font-size: var(--font-size-md);
+        text-align: justify;
+        color: var(--text-color);
+    }
+
+    .text-muted {
+        color: var(--text-light);
+        font-style: italic;
+        background: rgba(241, 245, 249, 0.5);
+        padding: var(--spacing-md);
+        border-radius: var(--border-radius-md);
+        border-left: 4px solid var(--border-color);
+    }
+
+    .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: var(--spacing-sm);
+    }
+
+    .info-item {
+        padding: var(--spacing-md);
+        padding-left: 40px;
+        position: relative;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: var(--border-radius-lg);
+        border: 1px solid var(--border-color);
+        font-size: var(--font-size-md);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: var(--transition-fast);
+    }
+
+    .info-item:hover {
+        background: var(--white);
+        transform: translateX(4px);
+        border-color: var(--primary-light);
+    }
+
+    .info-item:before {
+        content: "✓";
+        position: absolute;
+        left: 15px;
+        color: var(--success-color);
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .info-item strong {
+        color: var(--text-color);
+        min-width: 140px;
+    }
+
+    .quiz-action {
+        text-align: center;
+        margin: var(--spacing-xxl) 0;
+        padding: 50px 30px;
+        background: var(--primary-gradient);
+        border-radius: var(--border-radius-xl);
+        color: var(--white);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quiz-action::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+        animation: premiumFloat 10s infinite linear;
+    }
+
+    .quiz-action>* {
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-large {
+        font-size: var(--font-size-lg);
+        padding: 18px 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--white);
+        color: var(--primary-color);
+        border: none;
+        border-radius: var(--border-radius-full);
+        font-weight: var(--font-weight-bold);
+        transition: var(--transition-bounce);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-large:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        color: var(--primary-dark);
+    }
+
+    .btn-icon {
+        font-size: 24px;
+        animation: premiumFloat 3s ease-in-out infinite;
+    }
+
+    .quiz-info {
+        margin-top: var(--spacing-md);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        opacity: 0.9;
+        letter-spacing: 0.5px;
+    }
+
+    .navigation-buttons {
+        text-align: center;
+        margin-top: var(--spacing-xxl);
+    }
+
+    @media (max-width: 768px) {
+        .concept-section {
+            padding: var(--spacing-xl);
+        }
+
+        .section-title {
+            font-size: var(--font-size-lg);
+        }
+
+        .info-item {
+            font-size: var(--font-size-sm);
+            padding: var(--spacing-sm);
+            padding-left: 35px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .info-item:before {
+            top: 10px;
+            left: 10px;
+        }
+
+        .info-item strong {
+            min-width: auto;
+        }
+
+        .quiz-action {
+            padding: 40px 20px;
+        }
+
+        .btn-large {
+            font-size: var(--font-size-md);
+            padding: 15px 35px;
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}

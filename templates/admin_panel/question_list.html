@@ -1,0 +1,337 @@
+{% extends 'base.html' %}
+
+{% block title %}Question List - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-panel">
+    <div class="page-header">
+        <h1>Question Bank</h1>
+        <p class="subtitle">Manage all quiz questions</p>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="actions-bar">
+        <a href="/admin-panel/questions/create/" class="btn btn-primary">
+            + Create New Question
+        </a>
+    </div>
+
+    <div class="questions-container">
+        {% if questions %}
+            <div class="questions-list">
+                {% for question in questions %}
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="question-id">ID: {{ question.id }}</span>
+                            <span class="question-class">Class {{ question.class_level }}</span>
+                            <span class="question-chapter">{{ question.chapter }}</span>
+                        </div>
+                        
+                        <div class="question-content">
+                            <p class="question-text">{{ question.question_text }}</p>
+                            <div class="question-concept">
+                                <strong>Concept:</strong> {{ question.concept }}
+                            </div>
+                        </div>
+
+                        <div class="question-options">
+                            <div class="option {% if question.correct_option == 1 %}correct{% endif %}">
+                                <span class="option-label">1.</span> {{ question.option1 }}
+                            </div>
+                            <div class="option {% if question.correct_option == 2 %}correct{% endif %}">
+                                <span class="option-label">2.</span> {{ question.option2 }}
+                            </div>
+                            <div class="option {% if question.correct_option == 3 %}correct{% endif %}">
+                                <span class="option-label">3.</span> {{ question.option3 }}
+                            </div>
+                            <div class="option {% if question.correct_option == 4 %}correct{% endif %}">
+                                <span class="option-label">4.</span> {{ question.option4 }}
+                            </div>
+                        </div>
+
+                        <div class="question-actions">
+                            <a href="/admin-panel/questions/{{ question.id }}/edit/" class="btn btn-edit">
+                                Edit
+                            </a>
+                            <a href="/admin-panel/questions/{{ question.id }}/delete/" class="btn btn-delete">
+                                Delete
+                            </a>
+                        </div>
+
+                        <div class="question-meta">
+                            <span>Created: {{ question.created_at|date:"M d, Y H:i" }}</span>
+                            <span>Updated: {{ question.updated_at|date:"M d, Y H:i" }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No questions found in the database.</p>
+                <a href="/admin-panel/questions/create/" class="btn btn-primary">
+                    Create Your First Question
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .admin-panel {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #7f8c8d;
+        font-size: 1rem;
+    }
+
+    .messages {
+        margin-bottom: 1.5rem;
+    }
+
+    .alert {
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .actions-bar {
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary {
+        background-color: #3498db;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+    }
+
+    .btn-edit {
+        background-color: #f39c12;
+        color: white;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-edit:hover {
+        background-color: #e67e22;
+    }
+
+    .btn-delete {
+        background-color: #e74c3c;
+        color: white;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-delete:hover {
+        background-color: #c0392b;
+    }
+
+    .questions-container {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .questions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .question-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 1.5rem;
+        background: #fafafa;
+        transition: box-shadow 0.3s;
+    }
+
+    .question-card:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-header {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .question-id {
+        background-color: #95a5a6;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .question-class {
+        background-color: #3498db;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .question-chapter {
+        background-color: #9b59b6;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .question-content {
+        margin-bottom: 1rem;
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+        color: #2c3e50;
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+    }
+
+    .question-concept {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .question-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: white;
+        border-radius: 4px;
+    }
+
+    .option {
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .option.correct {
+        background-color: #d4edda;
+        border-color: #28a745;
+    }
+
+    .option-label {
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    .option.correct .option-label {
+        color: #28a745;
+    }
+
+    .question-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .question-meta {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.85rem;
+        color: #95a5a6;
+        padding-top: 1rem;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-state p {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .admin-panel {
+            padding: 1rem;
+        }
+
+        .question-options {
+            grid-template-columns: 1fr;
+        }
+
+        .question-header {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .question-actions {
+            flex-direction: column;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            width: 100%;
+            text-align: center;
+        }
+
+        .question-meta {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}

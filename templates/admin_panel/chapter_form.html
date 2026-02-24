@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="chapter-form-container">
+    <div class="page-header">
+        <h1>{{ title }}</h1>
+        <p class="subtitle">Fill in the chapter details below</p>
+    </div>
+
+    <div class="action-bar">
+        <a href="/admin-panel/chapters/" class="btn btn-secondary">
+            ← Back to Chapter List
+        </a>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="form-card">
+        <form method="post" class="chapter-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="error-message">
+                        {{ form.name.errors.0 }}
+                    </div>
+                {% endif %}
+                <small class="form-text">Enter a descriptive name for the chapter</small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.class_level.id_for_label }}">{{ form.class_level.label }}</label>
+                    {{ form.class_level }}
+                    {% if form.class_level.errors %}
+                        <div class="error-message">
+                            {{ form.class_level.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+                    {{ form.subject }}
+                    {% if form.subject.errors %}
+                        <div class="error-message">
+                            {{ form.subject.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="error-message">
+                        {{ form.description.errors.0 }}
+                    </div>
+                {% endif %}
+                <small class="form-text">Optional: Add a brief description of what this chapter covers</small>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">
+                    {{ submit_text }}
+                </button>
+                <a href="/admin-panel/chapters/" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="info-card">
+        <h3>💡 Tips for Creating Chapters</h3>
+        <ul>
+            <li>Use clear, descriptive names that students will understand</li>
+            <li>Select the appropriate subject category for better organization</li>
+            <li>Each chapter should be unique per class level</li>
+            <li>After creating a chapter, you can add questions to it</li>
+            <li>Chapters will automatically appear in the quiz section for students</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    .chapter-form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        color: #2c3e50;
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+    }
+
+    .action-bar {
+        margin-bottom: 2rem;
+    }
+
+    .form-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    .chapter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group label {
+        color: #2c3e50;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        padding: 0.75rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #3498db;
+    }
+
+    .form-text {
+        color: #7f8c8d;
+        font-size: 0.85rem;
+    }
+
+    .error-message {
+        color: #e74c3c;
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+
+    .info-card {
+        background: #e3f2fd;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 4px solid #3498db;
+    }
+
+    .info-card h3 {
+        color: #2c3e50;
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-card ul {
+        margin-left: 1.5rem;
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .info-card li {
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .chapter-form-container {
+            padding: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        .form-card {
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}

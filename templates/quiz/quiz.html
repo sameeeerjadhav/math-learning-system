@@ -1,0 +1,471 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ chapter }} - Quiz{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <!-- Quiz Header with Timer -->
+    <div class="quiz-header">
+        <div class="quiz-info">
+            <h1 class="quiz-title">{{ chapter }}</h1>
+            <div class="quiz-progress">
+                <span class="progress-text">Question {{ progress.current }} of {{ progress.total }}</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ progress.percentage }}%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="timer-container">
+            <div class="timer-icon"><i data-feather="clock"></i></div>
+            <div id="timer" class="timer-display" data-duration="{{ remaining_seconds }}">2:00:00</div>
+            <div class="timer-label">Time Remaining</div>
+        </div>
+    </div>
+
+    <!-- Question Display -->
+    <div class="question-container">
+        <div class="question-number">Question {{ progress.current }}</div>
+        <div class="question-text">{{ question.question_text }}</div>
+    </div>
+
+    <!-- Answer Options Form -->
+    <form method="POST" id="quiz-form" class="quiz-form">
+        {% csrf_token %}
+
+        <div class="options-container">
+            <label class="option-label {% if selected_answer == 1 %}selected{% endif %}">
+                <input type="radio" name="selected_option" value="1" {% if selected_answer==1 %}checked{% endif %}
+                    required>
+                <span class="option-marker">A</span>
+                <span class="option-text">{{ question.option1 }}</span>
+                <span class="option-checkmark"><i data-feather="check"></i></span>
+            </label>
+
+            <label class="option-label {% if selected_answer == 2 %}selected{% endif %}">
+                <input type="radio" name="selected_option" value="2" {% if selected_answer==2 %}checked{% endif %}
+                    required>
+                <span class="option-marker">B</span>
+                <span class="option-text">{{ question.option2 }}</span>
+                <span class="option-checkmark"><i data-feather="check"></i></span>
+            </label>
+
+            <label class="option-label {% if selected_answer == 3 %}selected{% endif %}">
+                <input type="radio" name="selected_option" value="3" {% if selected_answer==3 %}checked{% endif %}
+                    required>
+                <span class="option-marker">C</span>
+                <span class="option-text">{{ question.option3 }}</span>
+                <span class="option-checkmark"><i data-feather="check"></i></span>
+            </label>
+
+            <label class="option-label {% if selected_answer == 4 %}selected{% endif %}">
+                <input type="radio" name="selected_option" value="4" {% if selected_answer==4 %}checked{% endif %}
+                    required>
+                <span class="option-marker">D</span>
+                <span class="option-text">{{ question.option4 }}</span>
+                <span class="option-checkmark"><i data-feather="check"></i></span>
+            </label>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="quiz-navigation">
+            {% if is_last_question %}
+            <button type="submit" name="submit_quiz" class="btn btn-primary btn-large">
+                <i data-feather="check-circle"></i>
+                Submit Quiz
+            </button>
+            {% else %}
+            <button type="submit" class="btn btn-primary btn-large">
+                <i data-feather="arrow-right"></i>
+                Next Question
+            </button>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<style>
+    .quiz-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-md);
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--spacing-xl);
+        margin-bottom: var(--spacing-xxl);
+        padding: var(--spacing-xl);
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-md);
+    }
+
+    .quiz-info {
+        flex: 1;
+    }
+
+    .quiz-title {
+        font-size: var(--font-size-xl);
+        color: var(--text-color);
+        margin-bottom: var(--spacing-md);
+        font-family: var(--font-heading);
+    }
+
+    .quiz-progress {
+        margin-top: var(--spacing-sm);
+    }
+
+    .progress-text {
+        display: block;
+        font-size: var(--font-size-sm);
+        color: var(--text-light);
+        margin-bottom: var(--spacing-sm);
+        font-weight: var(--font-weight-medium);
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(226, 232, 240, 0.5);
+        border-radius: var(--border-radius-full);
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--primary-gradient);
+        transition: width 0.3s ease;
+        border-radius: var(--border-radius-full);
+    }
+
+    .timer-container {
+        text-align: center;
+        padding: var(--spacing-md) var(--spacing-lg);
+        background: var(--primary-gradient);
+        border-radius: var(--border-radius-lg);
+        color: var(--white);
+        min-width: 150px;
+        box-shadow: var(--shadow-sm);
+        animation: premiumFloat 6s ease-in-out infinite;
+    }
+
+    .timer-icon {
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .timer-icon svg {
+        width: 28px;
+        height: 28px;
+        stroke: var(--white);
+        stroke-width: 2;
+    }
+
+    .timer-display {
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        font-family: 'Courier New', monospace;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+
+    .timer-label {
+        font-size: 11px;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .question-container {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xxl);
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-md);
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .question-number {
+        font-size: var(--font-size-sm);
+        color: var(--primary-color);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: var(--spacing-md);
+        display: inline-block;
+        padding: 4px 12px;
+        background: var(--primary-light);
+        border-radius: var(--border-radius-full);
+    }
+
+    .question-text {
+        font-size: var(--font-size-lg);
+        color: var(--text-color);
+        line-height: var(--line-height-relaxed);
+        font-weight: var(--font-weight-medium);
+    }
+
+    .quiz-form {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xl);
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-md);
+    }
+
+    .options-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xxl);
+    }
+
+    .option-label {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        padding: var(--spacing-lg);
+        border: 2px solid var(--border-color);
+        border-radius: var(--border-radius-lg);
+        cursor: pointer;
+        transition: var(--transition-base);
+        position: relative;
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    .option-label:hover {
+        border-color: var(--primary-light);
+        background: var(--white);
+        transform: translateX(5px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .option-label.selected {
+        border-color: var(--primary-color);
+        background: var(--primary-light);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .option-label input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .option-marker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--bg-hover);
+        color: var(--text-light);
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-md);
+        flex-shrink: 0;
+        transition: var(--transition-base);
+    }
+
+    .option-label:hover .option-marker,
+    .option-label.selected .option-marker {
+        background: var(--primary-gradient);
+        color: var(--white);
+        box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+    }
+
+    .option-text {
+        flex: 1;
+        font-size: var(--font-size-md);
+        color: var(--text-color);
+        line-height: var(--line-height-base);
+    }
+
+    .option-checkmark {
+        display: none;
+    }
+
+    .option-checkmark svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--primary-color);
+        stroke-width: 3;
+    }
+
+    .option-label.selected .option-checkmark {
+        display: block;
+        animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .quiz-navigation {
+        text-align: center;
+        padding-top: var(--spacing-lg);
+        border-top: 1px solid var(--border-color);
+    }
+
+    .btn-large {
+        font-size: var(--font-size-md);
+        padding: 16px 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: var(--font-weight-semibold);
+        transition: var(--transition-bounce);
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+        border-radius: var(--border-radius-full);
+    }
+
+    .btn-large svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .btn-large:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Radio button selection effect */
+    .option-label input[type="radio"]:checked~.option-marker {
+        background: var(--primary-gradient);
+        color: var(--white);
+    }
+
+    .option-label input[type="radio"]:checked~.option-checkmark {
+        display: block;
+    }
+
+    @keyframes scaleIn {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .quiz-container {
+            padding: var(--spacing-sm);
+        }
+
+        .quiz-header {
+            flex-direction: column;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+        }
+
+        .timer-container {
+            width: 100%;
+            animation: none;
+        }
+
+        .quiz-title {
+            font-size: var(--font-size-lg);
+        }
+
+        .question-container {
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .question-text {
+            font-size: var(--font-size-md);
+        }
+
+        .quiz-form {
+            padding: var(--spacing-md);
+        }
+
+        .option-label {
+            padding: var(--spacing-md);
+            gap: var(--spacing-sm);
+        }
+
+        .option-marker {
+            width: 35px;
+            height: 35px;
+            font-size: var(--font-size-sm);
+        }
+
+        .option-text {
+            font-size: var(--font-size-sm);
+        }
+
+        .btn-large {
+            font-size: var(--font-size-sm);
+            padding: 14px 35px;
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Focus styles for accessibility */
+    .option-label:focus-within {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+
+    /* Animation for option selection */
+    @keyframes selectPulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.02);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .option-label.selected {
+        animation: selectPulse 0.3s ease;
+    }
+</style>
+
+<script>
+    // Handle option selection visual feedback
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize Feather Icons
+        feather.replace();
+
+        const options = document.querySelectorAll('.option-label');
+
+        options.forEach(option => {
+            option.addEventListener('click', function () {
+                // Remove selected class from all options
+                options.forEach(opt => opt.classList.remove('selected'));
+
+                // Add selected class to clicked option
+                this.classList.add('selected');
+
+                // Re-initialize icons after DOM change
+                feather.replace();
+            });
+        });
+
+        // Initialize selected state on page load
+        const checkedInput = document.querySelector('input[type="radio"]:checked');
+        if (checkedInput) {
+            checkedInput.closest('.option-label').classList.add('selected');
+        }
+    });
+</script>
+
+<!-- Timer Script -->
+<script src="/static/js/timer.js"></script>
+{% endblock %}

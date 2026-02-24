@@ -1,0 +1,688 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Analytics - Online Math Learning System{% endblock %}
+
+{% block content %}
+<div class="admin-analytics-container">
+    <div class="dashboard-header">
+        <h1><i data-feather="bar-chart-2"></i> Admin Analytics Dashboard</h1>
+        <p>Monitor student performance and system statistics</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i data-feather="users"></i></div>
+            <h3>Total Students</h3>
+            <div class="stat-value">{{ total_students }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i data-feather="edit"></i></div>
+            <h3>Total Quiz Attempts</h3>
+            <div class="stat-value">{{ total_attempts }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i data-feather="trending-up"></i></div>
+            <h3>Average Score</h3>
+            <div class="stat-value">{{ average_score }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i data-feather="book-open"></i></div>
+            <h3>Total Chapters</h3>
+            <div class="stat-value">{{ total_chapters }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i data-feather="help-circle"></i></div>
+            <h3>Total Questions</h3>
+            <div class="stat-value">{{ total_questions }}</div>
+        </div>
+    </div>
+
+    {% if total_attempts > 0 %}
+    <!-- Charts Section -->
+    <div class="charts-section">
+        <!-- Bar Chart: Chapter-wise Performance -->
+        <div class="chart-container">
+            <h2><i data-feather="bar-chart"></i> Chapter-wise Performance (All Students)</h2>
+            <div class="chart-wrapper">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Performers -->
+    <div class="top-performers-section">
+        <h2><i data-feather="award"></i> Top Performers</h2>
+        <div class="performers-grid">
+            {% for performer in top_performers %}
+            <div class="performer-card">
+                <div class="rank">{{ forloop.counter }}</div>
+                <div class="performer-info">
+                    <div class="performer-name">{{ performer.name }}</div>
+                    <div class="performer-details">
+                        Class {{ performer.class_level }} | {{ performer.attempts }} attempts
+                    </div>
+                </div>
+                <div class="performer-score">{{ performer.average_score }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Student Performance Table -->
+    <div class="dashboard-panel">
+        <h2><i data-feather="users"></i> Student Performance Overview</h2>
+        <div class="table-container">
+            <table class="performance-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Class</th>
+                        <th>Attempts</th>
+                        <th>Total Score</th>
+                        <th>Average Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in student_performance %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td><span class="badge badge-primary">Class {{ student.class_level }}</span></td>
+                        <td>{{ student.attempts }}</td>
+                        <td>{{ student.total_score }}</td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-weight: 600; color: var(--primary-color);">{{ student.average_score
+                                    }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="content-grid" style="margin-top: var(--spacing-xxl);">
+        <!-- Chapter Performance Table -->
+        <div class="dashboard-panel">
+            <h2><i data-feather="book"></i> Chapter Statistics</h2>
+            <div class="table-container">
+                <table class="performance-table">
+                    <thead>
+                        <tr>
+                            <th>Chapter</th>
+                            <th>Total Attempts</th>
+                            <th>Avg Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for chapter, data in chapter_performance.items %}
+                        <tr>
+                            <td>{{ chapter }}</td>
+                            <td>{{ data.attempts }}</td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span>{{ data.average|floatformat:1 }}</span>
+                                    <div
+                                        style="flex-grow: 1; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                        <div
+                                            style="height: 100%; background: var(--secondary-gradient); width: {{ data.average|floatformat:0 }}%;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Attempts -->
+        <div class="dashboard-panel">
+            <h2><i data-feather="clock"></i> Recent Quiz Attempts</h2>
+            <div class="attempts-list">
+                {% for attempt in recent_attempts|slice:":5" %}
+                <div class="attempt-item" style="border-left-color: var(--secondary-color);">
+                    <div class="attempt-header">
+                        <div class="student-name" style="color: var(--text-color); font-weight: 600;">{{
+                            attempt.student_name }}</div>
+                        <div class="attempt-score" style="color: var(--secondary-color); font-weight: 700;">{{
+                            attempt.score }}/50</div>
+                    </div>
+                    <div class="attempt-details"
+                        style="font-size: 13px; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+                        <span style="display: inline-flex; align-items: center; gap: 4px;"><i data-feather="book-open"
+                                style="width: 14px; height: 14px;"></i> {{ attempt.chapter }}</span>
+                        <span style="display: inline-flex; align-items: center; gap: 4px;"><i data-feather="clock"
+                                style="width: 14px; height: 14px;"></i> {{ attempt.time_taken }}s</span>
+                        <span style="display: inline-flex; align-items: center; gap: 4px; width: 100%;"><i
+                                data-feather="calendar" style="width: 14px; height: 14px;"></i> {{ attempt.date|date:"M
+                            d, Y" }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- No Data State -->
+    <div class="no-data">
+        <p>No quiz attempts yet. Students haven't taken any quizzes.</p>
+        <a href="/admin-panel/" class="btn btn-primary">Go to Admin Panel</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .admin-analytics-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-md);
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: var(--spacing-xxl);
+        position: relative;
+    }
+
+    .dashboard-header::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--primary-gradient);
+        margin: var(--spacing-md) auto 0;
+        border-radius: var(--border-radius-full);
+    }
+
+    .dashboard-header h1 {
+        font-size: var(--font-size-xxl);
+        color: var(--text-color);
+        margin-bottom: var(--spacing-xs);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        letter-spacing: -0.5px;
+    }
+
+    .dashboard-header h1 svg {
+        width: 36px;
+        height: 36px;
+        stroke: url(#iconGradient);
+    }
+
+    .dashboard-header p {
+        font-size: var(--font-size-lg);
+        color: var(--text-light);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-xxl);
+    }
+
+    .stat-card {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xl);
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--glass-border);
+        text-align: center;
+        transition: var(--transition-bounce);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary-gradient);
+        opacity: 0;
+        transition: var(--transition-base);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .stat-card:hover::before {
+        opacity: 1;
+    }
+
+    .stat-icon {
+        margin-bottom: var(--spacing-sm);
+        display: inline-flex;
+        padding: 12px;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: 50%;
+    }
+
+    .stat-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke: url(#iconGradient);
+        stroke-width: 2;
+    }
+
+    .stat-card h3 {
+        color: var(--text-light);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+        margin-bottom: var(--spacing-xs);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-card .stat-value {
+        color: var(--text-color);
+        font-size: var(--font-size-xxxl);
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-bold);
+        background: var(--dark-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .charts-section {
+        margin-bottom: var(--spacing-xxl);
+    }
+
+    .chart-container,
+    .dashboard-panel {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xl);
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--glass-border);
+        transition: var(--transition-base);
+    }
+
+    .chart-container h2,
+    .dashboard-panel h2 {
+        color: var(--text-color);
+        margin-bottom: var(--spacing-lg);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: var(--spacing-sm);
+    }
+
+    .chart-container h2 svg,
+    .dashboard-panel h2 svg {
+        width: 24px;
+        height: 24px;
+        color: var(--primary-color);
+    }
+
+    .chart-wrapper {
+        position: relative;
+        height: 400px;
+        width: 100%;
+    }
+
+    .top-performers-section {
+        background: var(--glass-bg);
+        backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+        padding: var(--spacing-xl);
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--glass-border);
+        margin-bottom: var(--spacing-xxl);
+    }
+
+    .top-performers-section h2 {
+        color: var(--text-color);
+        margin-bottom: var(--spacing-lg);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: var(--spacing-sm);
+    }
+
+    .top-performers-section h2 svg {
+        width: 24px;
+        height: 24px;
+        color: var(--warning-color);
+        /* Gold color for top performers */
+    }
+
+    .performers-grid {
+        display: grid;
+        gap: var(--spacing-md);
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .performer-card {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-lg);
+        padding: var(--spacing-lg);
+        background: var(--primary-gradient);
+        border-radius: var(--border-radius-lg);
+        color: var(--white);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-bounce);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .performer-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100%;
+        background: inherit;
+        filter: brightness(1.2);
+        transform: skewX(-15deg) translateX(50px);
+        opacity: 0.5;
+    }
+
+    .performer-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .performer-card[data-rank="1"] {
+        background: var(--warning-gradient);
+    }
+
+    .performer-card[data-rank="2"] {
+        background: linear-gradient(135deg, #9ca3af 0%, #d1d5db 100%);
+        /* Silver */
+    }
+
+    .performer-card[data-rank="3"] {
+        background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+        /* Bronze */
+    }
+
+    .performer-card .rank {
+        font-size: var(--font-size-xxxl);
+        font-weight: var(--font-weight-bold);
+        width: 50px;
+        text-align: center;
+        font-family: var(--font-heading);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+    }
+
+    .performer-info {
+        flex: 1;
+        z-index: 1;
+    }
+
+    .performer-name {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        margin-bottom: 4px;
+        letter-spacing: -0.5px;
+    }
+
+    .performer-details {
+        font-size: var(--font-size-sm);
+        opacity: 0.9;
+    }
+
+    .performer-score {
+        font-size: var(--font-size-xxxl);
+        font-weight: var(--font-weight-bold);
+        font-family: var(--font-heading);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    @media (max-width: 992px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .performance-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .performance-table th,
+    .performance-table td {
+        padding: var(--spacing-md);
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .performance-table th {
+        background-color: rgba(241, 245, 249, 0.5);
+        color: var(--text-light);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .performance-table tbody tr {
+        transition: var(--transition-fast);
+    }
+
+    .performance-table tbody tr:hover {
+        background-color: var(--bg-hover);
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: var(--border-radius-full);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .badge-primary {
+        background-color: var(--primary-light);
+        color: var(--primary-dark);
+    }
+
+    .attempts-list {
+        display: grid;
+        gap: var(--spacing-sm);
+    }
+
+    .attempt-item {
+        padding: var(--spacing-md);
+        border-left: 4px solid var(--primary-color);
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+        transition: var(--transition-fast);
+        border-top: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .attempt-item:hover {
+        background: var(--white);
+        transform: translateX(4px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: var(--spacing-xxl);
+        background: var(--glass-bg);
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px dashed var(--border-color);
+    }
+
+    .no-data p {
+        color: var(--text-light);
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .admin-analytics-container {
+            padding: 20px 15px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            padding: 20px 15px;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+        }
+
+        .stat-card .stat-value {
+            font-size: 28px;
+        }
+
+        .chart-wrapper {
+            height: 300px;
+        }
+
+        .performer-card {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .performer-card .rank {
+            width: 100%;
+        }
+
+        .attempt-details {
+            flex-direction: column;
+            gap: 5px;
+        }
+    }
+</style>
+
+<!-- SVG Gradient Definition for Icons -->
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Initialize Feather Icons
+    document.addEventListener('DOMContentLoaded', function () {
+        feather.replace();
+    });
+
+    {% if total_attempts > 0 %}
+    // Bar Chart: Chapter-wise Performance - Premium Theme
+    const primaryColor = 'rgba(99, 102, 241, 0.8)';
+    const primaryBorder = 'rgba(99, 102, 241, 1)';
+    const secondaryColor = 'rgba(236, 72, 153, 0.8)';
+    const secondaryBorder = 'rgba(236, 72, 153, 1)';
+    const textColor = '#475569';
+    const gridColor = 'rgba(226, 232, 240, 0.5)';
+
+    const rawBarData = '{{ bar_chart_data|safe|escapejs }}';
+    let barChartData = rawBarData ? JSON.parse(rawBarData) : { labels: [], datasets: [] };
+
+    // Enhance Bar Chart Data
+    if (barChartData && barChartData.datasets) {
+        barChartData.datasets = barChartData.datasets.map((dataset, index) => {
+            return {
+                ...dataset,
+                backgroundColor: index === 0 ? primaryColor : secondaryColor,
+                borderColor: index === 0 ? primaryBorder : secondaryBorder,
+                borderWidth: 1,
+                borderRadius: 6,
+                barPercentage: 0.6
+            };
+        });
+    }
+
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: barChartData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: gridColor,
+                        drawBorder: false
+                    },
+                    ticks: { color: textColor }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: textColor }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        color: textColor,
+                        usePointStyle: true,
+                        boxWidth: 8
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    padding: 12,
+                    titleFont: { family: "'Outfit', sans-serif", size: 14 },
+                    bodyFont: { family: "'Outfit', sans-serif", size: 13 },
+                    cornerRadius: 8
+                }
+            }
+        }
+    });
+    {% endif %}
+</script>
+{% endblock %}
