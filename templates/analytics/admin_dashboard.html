@@ -94,8 +94,7 @@
                         <td>{{ student.total_score }}</td>
                         <td>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span style="font-weight: 600; color: var(--primary-color);">{{ student.average_score
-                                    }}</span>
+                                <span style="font-weight: 600; color: var(--primary-color);">{{ student.average_score }}</span>
                             </div>
                         </td>
                     </tr>
@@ -148,20 +147,13 @@
                 {% for attempt in recent_attempts|slice:":5" %}
                 <div class="attempt-item" style="border-left-color: var(--secondary-color);">
                     <div class="attempt-header">
-                        <div class="student-name" style="color: var(--text-color); font-weight: 600;">{{
-                            attempt.student_name }}</div>
-                        <div class="attempt-score" style="color: var(--secondary-color); font-weight: 700;">{{
-                            attempt.score }}/50</div>
+                        <div class="student-name" style="color: var(--text-color); font-weight: 600;">{{ attempt.student_name }}</div>
+                        <div class="attempt-score" style="color: var(--secondary-color); font-weight: 700;">{{ attempt.score }}/50</div>
                     </div>
-                    <div class="attempt-details"
-                        style="font-size: 13px; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
-                        <span style="display: inline-flex; align-items: center; gap: 4px;"><i data-feather="book-open"
-                                style="width: 14px; height: 14px;"></i> {{ attempt.chapter }}</span>
-                        <span style="display: inline-flex; align-items: center; gap: 4px;"><i data-feather="clock"
-                                style="width: 14px; height: 14px;"></i> {{ attempt.time_taken }}s</span>
-                        <span style="display: inline-flex; align-items: center; gap: 4px; width: 100%;"><i
-                                data-feather="calendar" style="width: 14px; height: 14px;"></i> {{ attempt.date|date:"M
-                            d, Y" }}</span>
+                    <div class="attempt-details" style="font-size: 13px; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+                        <span style="display: inline-flex; align-items: center; gap: 4px;"><i data-feather="book-open" style="width: 14px; height: 14px;"></i> {{ attempt.chapter }}</span>
+                        <span style="display: inline-flex; align-items: center; gap: 4px;"><i data-feather="clock" style="width: 14px; height: 14px;"></i> {{ attempt.time_taken }}s</span>
+                        <span style="display: inline-flex; align-items: center; gap: 4px; width: 100%;"><i data-feather="calendar" style="width: 14px; height: 14px;"></i> {{ attempt.date|date:"M d, Y" }}</span>
                     </div>
                 </div>
                 {% endfor %}
